@@ -6,9 +6,12 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
-# 依赖先行，利用镜像层缓存
+# 本地 efo 包：requirements 中的 -e ./packages/efo 依赖它，必须先于 pip 拷入
+COPY packages/ ./packages/
+
+# 依赖先行，利用镜像层缓存（使用华为云 PyPI 镜像源，境内构建更快）
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt -i https://repo.huaweicloud.com/repository/pypi/simple
 
 COPY app/ ./app/
 COPY migrations/ ./migrations/
