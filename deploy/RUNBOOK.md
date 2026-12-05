@@ -58,8 +58,8 @@ sudo apt update && sudo apt install -y docker.io docker-compose-v2 git
 sudo systemctl enable --now docker
 sudo usermod -aG docker $USER && newgrp docker
 
-# 2.2 取代码（三选一）
-git clone <你的仓库地址> stroke-qc && cd stroke-qc
+# 2.2 取代码（完整开发树在 sync-local 分支；main 是重建版，无 deploy/ 与 experiments/）
+git clone -b sync-local https://github.com/hua-tech1/stroke-qc.git stroke-qc && cd stroke-qc
 # 或在本地打包上传：
 #   tar czf stroke-qc.tar.gz --exclude=.git --exclude=node_modules .
 #   scp stroke-qc.tar.gz ubuntu@<EIP>:/home/ubuntu/
